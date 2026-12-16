@@ -55,11 +55,6 @@ if [ -z "$changes" ]; then
   exit 0
 fi
 
-git config user.name "Transifex Bot"
-git config user.email "noreply@xfce.org"
-git remote set-url origin \
-  "https://gitlab-ci-token:${GIT_PUSH_TOKEN}@gitlab.xfce.org/${CI_PROJECT_PATH}.git"
-
 while read -r status po; do
   file=${po#po/}          # po/strings.pt_BR.po -> strings.pt_BR.po
   resource=${file%%.*}    #                     -> strings
@@ -73,11 +68,10 @@ while read -r status po; do
   fi
 
   git add "$po"
-  git commit --quiet --author "Anonymous <noreply@xfce.org>" \
+  git -c user.name="Transifex Bot" -c user.email="noreply@xfce.org" \
+    commit --quiet --author "Anonymous <noreply@xfce.org>" \
     -m "I18n: ${action} translation ${lang} (${resource}, $(perc "$po")%)." \
     -m "$(stats "$po")" \
     -m "Transifex (https://explore.transifex.com/xfce/)." \
     -- "$po"
 done <<< "$changes"
-
-git push origin HEAD:master

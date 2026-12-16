@@ -50,11 +50,6 @@ for po in "$REPO_ROOT/po"/strings.*.po; do
         "$REPO_ROOT/generated/$lang/download/changelogs/"
 done
 
-# Fetched with curl because Hugo's resources.GetRemote fails in the docker container
-echo "==> Fetching blog feed..."
-mkdir -p "$REPO_ROOT/assets"
-curl -sf "https://blog.xfce.org/feed/" -o "$REPO_ROOT/assets/blogfeed.xml"
-
 echo "==> Checking language translation thresholds..."
 # under-translated languages should not be built at all
 HUGO_DISABLELANGUAGES="$(python3 "$REPO_ROOT/scripts/check-lang-threshold.py")"

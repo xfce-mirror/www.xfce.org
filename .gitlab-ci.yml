@@ -34,13 +34,15 @@ tx-push:
     # included. --silent prints only errors, and prints them in full.
     - tx push --source --silent
 
-tx-pull:
+tx-and-blog-pull:
   stage: sync
   image: $BUILD_IMAGE
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
   script:
     - ./scripts/tx-pull.sh
+    - ./scripts/blog-pull.sh
+    - git push "https://gitlab-ci-token:${GIT_PUSH_TOKEN}@gitlab.xfce.org/${CI_PROJECT_PATH}.git" HEAD:master
 
 build-image:
   stage: .pre
